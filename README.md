@@ -8,8 +8,8 @@ Permite a los visitantes consultar estaciones del recorrido, identificarlas medi
 
 ## Documentación principal
 
-- 📘 **Manual de Instalación y Despliegue:** [Markdown](./MANUAL_INSTALACION.md) · [Word (.docx)](./MANUAL_INSTALACION.docx) · [PDF](./MANUAL_INSTALACION.pdf) — Requisitos, configuración de `.env.local`, ejecución local, deploy en Firebase Hosting y compilación APK Android.
-- 📗 **Manual de Usuario:** [Markdown](./MANUAL_USUARIO.md) · [Word (.docx)](./MANUAL_USUARIO.docx) · [PDF](./MANUAL_USUARIO.pdf) — Guía paso a paso para visitantes (PWA, QR, álbum, pasaporte y cuentas) y administradores (`/admin`).
+- 📘 **[Manual de Instalación y Despliegue (PDF)](./MANUAL_INSTALACION.pdf)** — Requisitos, configuración de `.env.local`, ejecución local, deploy en Firebase Hosting y compilación APK Android.
+- 📗 **[Manual de Usuario (PDF)](./MANUAL_USUARIO.pdf)** — Guía paso a paso para visitantes (PWA, QR, álbum, pasaporte y cuentas) y administradores (`/admin`).
 - 🔐 **[Configuración de cuentas Firebase](./README_CUENTAS_FIREBASE.md)** y **[Plan de pruebas](./PRUEBAS_CUENTAS_FIREBASE.md)**.
 - 🛠️ **[Administración de catálogo](./README_ADMINISTRACION.md)**.
 
@@ -71,6 +71,6 @@ npm run build
 ├── firestore.rules           # Reglas de seguridad de Cloud Firestore
 ├── Abrir Administrador.bat   # Acceso directo en Windows para /admin
 ├── Iniciar Servidor.bat      # Acceso directo en Windows para servidor local
-├── MANUAL_INSTALACION.md     # Guía técnica de instalación y despliegue
-└── MANUAL_USUARIO.md         # Guía de uso para visitantes y administradores
+├── MANUAL_INSTALACION.pdf    # Guía técnica de instalación y despliegue
+└── MANUAL_USUARIO.pdf        # Guía de uso para visitantes y administradores
 ```
