@@ -1,29 +1,28 @@
 # AngosturaPASS — Pasaporte Digital
 
-Aplicación Web Progresiva (**PWA**) *Offline-First* con soporte **Android (Capacitor)** y respaldo en **Firebase**, desarrollada para guiar el recorrido educativo del **Centro de Visitantes Angostura**.
+Aplicación Web Progresiva (**PWA**) *Offline-First* con soporte **Android (Capacitor)** y respaldo en **Firebase**, desarrollada para el recorrido educativo del **Centro de Visitantes Angostura**.
 
-Permite a los visitantes orientarse con un mapa referencial offline, escanear códigos QR (o ingresar códigos manuales) en cada estación, consultar fichas educativas bilingües (**Español / Inglés**), registrar sellos en su Pasaporte Digital y desbloquear un álbum de 70 especies mediante mini quizzes.
+Permite a los visitantes consultar estaciones del recorrido, identificarlas mediante códigos QR o ingreso manual, registrar visitas para obtener sellos en su Pasaporte Digital y desbloquear un álbum de 70 especies mediante mini quizzes, con respaldo opcional en la nube.
 
 ---
 
 ## Documentación principal
 
 - 📘 **Manual de Instalación y Despliegue:** [Markdown](./MANUAL_INSTALACION.md) · [Word (.docx)](./MANUAL_INSTALACION.docx) · [PDF](./MANUAL_INSTALACION.pdf) — Requisitos, configuración de `.env.local`, ejecución local, deploy en Firebase Hosting y compilación APK Android.
-- 📗 **Manual de Usuario:** [Markdown](./MANUAL_USUARIO.md) · [Word (.docx)](./MANUAL_USUARIO.docx) · [PDF](./MANUAL_USUARIO.pdf) — Guía paso a paso para visitantes (PWA, mapa, QR, álbum, pasaporte, ES/EN) y administradores (`/admin`).
-- 🔐 **[Configuración y pruebas de cuentas Firebase](./README_CUENTAS_FIREBASE.md)** y **[Plan de pruebas](./PRUEBAS_CUENTAS_FIREBASE.md)**.
+- 📗 **Manual de Usuario:** [Markdown](./MANUAL_USUARIO.md) · [Word (.docx)](./MANUAL_USUARIO.docx) · [PDF](./MANUAL_USUARIO.pdf) — Guía paso a paso para visitantes (PWA, QR, álbum, pasaporte y cuentas) y administradores (`/admin`).
+- 🔐 **[Configuración de cuentas Firebase](./README_CUENTAS_FIREBASE.md)** y **[Plan de pruebas](./PRUEBAS_CUENTAS_FIREBASE.md)**.
 - 🛠️ **[Administración de catálogo](./README_ADMINISTRACION.md)**.
 
 ---
 
-## Funcionalidades destacadas
+## Funcionalidades principales
 
-- **Arquitectura Offline-First:** almacenamiento local con **IndexedDB** (`idb`) y precaché PWA (`vite-plugin-pwa` / Workbox) para operar sin cobertura móvil en senderos.
-- **Mapa referencial offline (`TrailMap`):** visualización del recorrido con estado de estaciones visitadas y pendientes, y acceso directo a cada ficha.
-- **Bilingüe (`ES` / `EN`):** selector de idioma en tiempo real para interfaz, estaciones, fichas, quizzes y álbum de especies.
-- **Escáner QR y respaldo manual:** lectura mediante cámara (`html5-qrcode`) e ingreso manual de códigos (`ANG001`–`ANG007` y estaciones creadas en `/admin`).
-- **Pasaporte Digital y Álbum de Especies:** 70 especies organizadas por categoría y desbloqueadas al aprobar los mini quizzes de cada estación.
-- **Cuentas opcionales y sincronización:** registro/inicio de sesión con Correo o Google (**Firebase Auth**), respaldo en **Cloud Firestore** y cola de sincronización offline.
-- **Panel Administrativo (`/admin`):** gestión CRUD de estaciones sincronizada en tiempo real con los dispositivos.
+- **Arquitectura Offline-First:** almacenamiento local con **IndexedDB** (`idb`) y precaché PWA (`vite-plugin-pwa` / Workbox) para operar sin conexión a internet en terreno.
+- **Escáner QR e ingreso manual:** lectura mediante cámara (`html5-qrcode`) y respaldo manual de códigos (`ANG001`–`ANG007` y estaciones creadas en `/admin`).
+- **Pasaporte Digital y Sellos:** registro de visitas por estación con fecha y progreso general del recorrido.
+- **Álbum de 70 Especies y Mini Quizzes:** 5 categorías (*Aves, Peces, Anfibios y reptiles, Mamíferos, Flora*) desbloqueadas al aprobar los quizzes de cada estación.
+- **Cuentas opcionales y respaldo:** registro/inicio de sesión con Correo o Google (**Firebase Authentication**), respaldo en **Cloud Firestore**, unión de progreso local y cola de sincronización offline.
+- **Panel Administrativo (`/admin`):** gestión CRUD de estaciones protegida con `AdminRoute` y sincronizada en tiempo real con los dispositivos conectados.
 
 ---
 
@@ -61,15 +60,17 @@ npm run build
 ```text
 ├── android/                  # Proyecto nativo Android (Capacitor)
 ├── src/
-│   ├── components/           # TrailMap, Scanner, ManualCode, StationQuiz, AccountPanel, LanguageToggle
-│   ├── context/              # AuthContext y LanguageProvider (ES / EN)
-│   ├── data/                 # Catálogo base de estaciones, especies (70) y quizzes
+│   ├── components/           # Scanner, ManualCode, StationQuiz, AccountPanel, AdminRoute, BottomNav, Banners
+│   ├── context/              # AuthContext, AuthProvider, useAuth
+│   ├── data/                 # Catálogo base de estaciones (stations.js), especies (species.js) y quizzes (quizzes.js)
 │   ├── db/                   # Esquema y migraciones de IndexedDB
 │   ├── firebase/             # Inicialización de Firebase SDK
-│   ├── i18n/                 # Diccionarios de interfaz y contenido en inglés
+│   ├── hooks/                # useAlbumEstado, useStations
 │   ├── pages/                # Home, QrScan, StationDetail, Passport, Album, Admin
-│   └── services/             # VisitService, AlbumService, ProfileService, SyncService, StationService
+│   └── services/             # visitService, albumService, profileService, syncService, stationService, authService
 ├── firestore.rules           # Reglas de seguridad de Cloud Firestore
+├── Abrir Administrador.bat   # Acceso directo en Windows para /admin
+├── Iniciar Servidor.bat      # Acceso directo en Windows para servidor local
 ├── MANUAL_INSTALACION.md     # Guía técnica de instalación y despliegue
 └── MANUAL_USUARIO.md         # Guía de uso para visitantes y administradores
 ```
