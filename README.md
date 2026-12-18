@@ -8,8 +8,8 @@ Permite a los visitantes orientarse con un mapa referencial offline, escanear c�
 
 ## Documentación principal
 
-- 📘 **[Manual de Instalación y Despliegue](./MANUAL_INSTALACION.md)** — Requisitos, configuración de `.env.local`, ejecución local, deploy en Firebase Hosting y compilación APK Android.
-- 📗 **[Manual de Usuario](./MANUAL_USUARIO.md)** — Guía paso a paso para visitantes (PWA, mapa, QR, álbum, pasaporte, ES/EN) y administradores (`/admin`).
+- 📘 **Manual de Instalación y Despliegue:** [Markdown](./MANUAL_INSTALACION.md) · [Word (.docx)](./MANUAL_INSTALACION.docx) · [PDF](./MANUAL_INSTALACION.pdf) — Requisitos, configuración de `.env.local`, ejecución local, deploy en Firebase Hosting y compilación APK Android.
+- 📗 **Manual de Usuario:** [Markdown](./MANUAL_USUARIO.md) · [Word (.docx)](./MANUAL_USUARIO.docx) · [PDF](./MANUAL_USUARIO.pdf) — Guía paso a paso para visitantes (PWA, mapa, QR, álbum, pasaporte, ES/EN) y administradores (`/admin`).
 - 🔐 **[Configuración y pruebas de cuentas Firebase](./README_CUENTAS_FIREBASE.md)** y **[Plan de pruebas](./PRUEBAS_CUENTAS_FIREBASE.md)**.
 - 🛠️ **[Administración de catálogo](./README_ADMINISTRACION.md)**.
 
