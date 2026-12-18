@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Conserva el comportamiento que ya estaba publicado:
+    // cada visitante puede acceder solamente a su propio documento y
+    // a sus subcolecciones (visitas, quizzes y futuras subcolecciones).
+    function esPropietario(userId) {
+      return request.auth != null
+        && request.auth.uid == userId;
+    }
+
+    // Un administrador debe tener un documento creado manualmente en:
+    // admins/{uid} con rol = "admin" y activo = true.
+    function esAdministrador() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.rol == 'admin'
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.activo == true;
+    }
+
+    // =============================================
+    // USUARIOS Y PASAPORTES
+    // Se conserva la autorización previa por UID.
+    // =============================================
+    match /users/{userId} {
+      allow read, write: if esPropietario(userId);
+
+      match /{document=**} {
+        allow read, write: if esPropietario(userId);
+      }
+    }
+
+    // =============================================
+    // ADMINISTRADORES
+    // Cada usuario solo puede consultar su propio
+    // documento. Los roles no se asignan desde la app.
+    // =============================================
+    match /admins/{adminUid} {
+      allow get: if request.auth != null
+        && request.auth.uid == adminUid;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // =============================================
+    // CATÁLOGO DE ESTACIONES
+    // Lectura pública; escritura solo para admins.
+    // =============================================
+    match /estaciones/{stationId} {
+      allow get, list: if true;
+      allow create, update, delete: if esAdministrador();
+    }
+  }
+}
